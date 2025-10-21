@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学生作业上传系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>学生作业上传系统</h1>
+            <div class="login-section">
+                <div class="role-selector">
+                    <button id="student-btn" class="role-btn active">学生登录</button>
+                    <button id="teacher-btn" class="role-btn">教师登录</button>
+                </div>
+                <div id="student-login" class="login-form">
+                    <input type="text" id="student-name" placeholder="请输入学生姓名" class="input-field">
+                    <button onclick="loginAsStudent()" class="login-btn">登录</button>
+                </div>
+                <div id="teacher-login" class="login-form hidden">
+                    <input type="password" id="teacher-password" placeholder="请输入教师密码" class="input-field">
+                    <button onclick="loginAsTeacher()" class="login-btn">登录</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="student-interface" class="interface hidden">
+            <div class="user-info">
+                <h2>欢迎，<span id="current-student"></span>同学</h2>
+                <button onclick="logout()" class="logout-btn">退出登录</button>
+            </div>
+            
+            <div class="upload-section">
+                <h3>上传作业</h3>
+                <div class="upload-area" id="upload-area">
+                    <input type="file" id="file-input" class="file-input" accept=".pdf,.doc,.docx,.txt,.jpg,.png">
+                    <div class="upload-prompt">
+                        <span class="upload-icon">📁</span>
+                        <p>点击选择文件或拖拽文件到此处</p>
+                        <p class="file-types">支持格式：PDF, Word, TXT, 图片</p>
+                    </div>
+                </div>
+                <div class="file-info">
+                    <p id="selected-file">未选择文件</p>
+                    <button onclick="uploadHomework()" class="upload-btn" disabled>上传作业</button>
+                </div>
+            </div>
+
+            <div class="my-homework">
+                <h3>我的作业记录</h3>
+                <div id="student-homework-list" class="homework-list">
+                    <p class="no-data">暂无作业记录</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="teacher-interface" class="interface hidden">
+            <div class="user-info">
+                <h2>教师管理界面</h2>
+                <button onclick="logout()" class="logout-btn">退出登录</button>
+            </div>
+            
+            <div class="teacher-controls">
+                <div class="filter-section">
+                    <input type="text" id="search-student" placeholder="搜索学生姓名" class="search-field">
+                    <select id="class-filter" class="filter-select">
+                        <option value="">所有班级</option>
+                        <option value="初一(1)班">初一(1)班</option>
+                        <option value="初一(2)班">初一(2)班</option>
+                        <option value="初二(1)班">初二(1)班</option>
+                        <option value="初二(2)班">初二(2)班</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="all-homework">
+                <h3>所有学生作业</h3>
+                <div id="teacher-homework-list" class="homework-list">
+                    <p class="no-data">暂无作业记录</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
